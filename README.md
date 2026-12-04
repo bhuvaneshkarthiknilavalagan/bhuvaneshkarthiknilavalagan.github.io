@@ -1,0 +1,101 @@
+# bhuvaneshkarthiknilavalagan.github.io
+
+Personal portfolio site for Bhuvanesh Karthik Nilavalagan — bench scientist in protein
+purification and characterization, Boston, MA.
+
+Plain HTML, CSS and JavaScript. No framework, no bundler, no dependencies, no build
+toolchain to install. The only "build" is one Python script in the standard library.
+
+---
+
+## How to change the text
+
+**All content lives in [`content/content.json`](content/content.json).** That file is the
+single source of truth — every heading, bullet, project card, skill tag and lesson on
+the page comes from it. Do not edit `index.html` by hand; it is generated and your edits
+will be overwritten.
+
+1. Edit `content/content.json`.
+2. Regenerate the page:
+
+```bash
+python3 scripts/build.py
+```
+
+3. Preview it locally:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000>.
+
+4. Commit and push. GitHub Pages serves the new `index.html` within a minute or two.
+
+### Why a generator rather than fetching the JSON in the browser
+
+So the page is real HTML. Search engines, link previews, and anyone with JavaScript
+disabled or blocked get the full content; the JavaScript only adds the theme toggle and
+the two interactive pieces. The JSON stays the place you edit.
+
+---
+
+## Layout
+
+```
+index.html              generated — do not edit by hand
+content/content.json    ← edit this
+scripts/build.py        generator (stdlib only, Python 3.8+)
+css/style.css           hand-written, edit freely
+js/main.js              theme toggle, purification stepper, chromatogram toy
+assets/                 resume.pdf goes here
+QUESTIONS.md            open questions and visible placeholders
+```
+
+## Things to know
+
+- **`assets/resume.pdf` is not in the repo yet.** Drop your PDF there and commit it. Until
+  it exists, the Resume buttons detect the missing file at page load and relabel
+  themselves ("Resume — email me for a copy") rather than serving a 404.
+- **`[CONFIRM: ...]` placeholders** render as visible highlighted text on the page. They
+  are deliberate — they mark facts that were not supplied. See `QUESTIONS.md`. Search the
+  JSON for `CONFIRM` to find them all.
+- **The chromatogram toy is illustrative**, labelled as such on the page. Its peaks come
+  from a toy Gaussian equation in both `scripts/build.py` (`toy_curves`) and
+  `js/main.js` (`curves`). If you change one, change the other to match, or the
+  no-JavaScript first frame will disagree with the live one.
+- **Themes.** Light and dark follow `prefers-color-scheme` by default; the header toggle
+  overrides that and remembers the choice in `localStorage`. All colours are CSS custom
+  properties at the top of `css/style.css`.
+- **No trackers, no analytics, no cookies, no external requests.** The page loads nothing
+  from a third party — no fonts, no CDN, no scripts. That is deliberate, and it is most of
+  why it is fast.
+
+## Adding a project
+
+Append an object to the `projects` array in `content.json`. The shape is:
+
+```json
+{
+  "id": "short-slug",
+  "title": "...",
+  "context": "...",
+  "dates": "...",
+  "status": "",
+  "whatItIs": "...",
+  "whatIDid": ["...", "..."],
+  "whatILearned": "...",
+  "limits": "...",
+  "inProgress": [],
+  "buttons": [{ "label": "View live analysis", "href": "https://...", "primary": true }]
+}
+```
+
+Every key is required (use `""` or `[]` for the ones you don't need). The card with
+`"id": "vwf"` is rendered full-width; everything else falls into a two-column grid.
+
+## Deploying
+
+The repository is named `bhuvaneshkarthiknilavalagan.github.io`, so GitHub Pages serves
+it at <https://bhuvaneshkarthiknilavalagan.github.io/> from the root of the default
+branch. There is no workflow and nothing to configure beyond switching Pages on.
