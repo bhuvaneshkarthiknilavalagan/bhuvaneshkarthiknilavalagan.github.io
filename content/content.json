@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Bhuvanesh Karthik Nilavalagan — Protein Production & Purification",
-    "description": "Bhuvanesh Karthik Nilavalagan — bench scientist in protein production and purification (mAbs, bispecifics, Fc-fusions, VHHs), now learning computational and mechanistic modeling methods. Boston, MA.",
+    "description": "Bhuvanesh Karthik Nilavalagan — bench scientist in protein production and purification, now learning computational and mechanistic modeling methods. Boston, MA.",
     "siteUrl": "https://bhuvaneshkarthiknilavalagan.github.io/"
   },
   "identity": {
@@ -14,7 +14,7 @@
       "resume": "assets/resume.pdf"
     },
     "tagline": "Bench scientist in protein production and purification. Protein enthusiast.",
-    "positioning": "I purify and characterize mAbs, bispecifics, Fc-fusions and VHHs, and I'm now learning computational and mechanistic modeling methods. Interested in downstream and process development, analytical and assay development, and protein sciences.",
+    "positioning": "A bench background across protein expression, purification and characterization — and the troubleshooting in between. I'm now learning computational and mechanistic modeling methods. Interested in downstream and process development, analytical and assay development, and protein sciences.",
     "availability": "Open to new roles",
     "heroNote": "The structure below is decorative — a stylised disulfide-rich domain cartoon, not a rendering of experimental coordinates."
   },
@@ -478,7 +478,7 @@
   },
   "about": {
     "paragraphs": [
-      "I am a bench scientist who likes the part of protein work where something stops behaving and you have to find out why. Most of my hands-on time has been downstream — ÄKTA runs, polishing steps, and the analytics that tell you whether the step worked — across mAbs, bispecifics, Fc-fusions, and VHHs.",
+      "I am a bench scientist who likes the part of protein work where something stops behaving and you have to find out why. My background is protein science generally — expression, purification, characterization — and most of my hands-on time has been downstream: ÄKTA runs, polishing steps, and the analytics that tell you whether the step worked.",
       "Lately I have been learning the computational side: mechanistic models of chromatography, structure prediction, and the kind of target triage where several kinds of evidence have to be weighed against each other. I am not a computational biologist and I don't present myself as one. I am a bench scientist who wants to understand the models well enough to know when to trust them.",
       "I finish my M.S. at Northeastern in December 2026 and I am looking for roles in downstream and process development, analytical and assay development, or protein sciences."
     ]
