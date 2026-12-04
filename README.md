@@ -25,10 +25,11 @@ python3 scripts/build.py
 3. Preview it locally:
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 --directory docs
 ```
 
-Then open <http://localhost:8000>.
+Then open <http://localhost:8000>. (Serve `docs`, not the repo root — the root has no
+`index.html`.)
 
 4. Commit and push. GitHub Pages serves the new `index.html` within a minute or two.
 
@@ -43,17 +44,24 @@ the two interactive pieces. The JSON stays the place you edit.
 ## Layout
 
 ```
-index.html              generated — do not edit by hand
-content/content.json    ← edit this
+content/content.json    ← edit this (the source of truth)
 scripts/build.py        generator (stdlib only, Python 3.8+)
-css/style.css           hand-written, edit freely
-js/main.js              theme toggle, purification stepper, chromatogram toy
-assets/                 resume.pdf goes here
+
+docs/                   what GitHub Pages serves
+  index.html            generated — do not edit by hand
+  css/style.css         hand-written, edit freely
+  js/main.js            theme toggle, purification stepper, chromatogram toy
+  assets/resume.pdf     the downloadable resume
+  .nojekyll             tells Pages to serve the files as-is
 ```
+
+Sources live at the repo root; everything published lives in `docs/`. GitHub Pages is
+set to **Deploy from a branch → `main` → `/docs`**, so only `docs/` is ever served —
+`content/` and `scripts/` stay private to the repo even though it is public.
 
 ## Things to know
 
-- **`assets/resume.pdf`** is the downloadable resume. `scripts/build.py` checks for it at
+- **`docs/assets/resume.pdf`** is the downloadable resume. `scripts/build.py` checks for it at
   build time: if it is ever removed or renamed, the Resume buttons relabel themselves to
   "Resume — email me for a copy" rather than serving a 404.
 - **`[CONFIRM: ...]` markers.** There are none left, but the renderer still understands
@@ -62,11 +70,11 @@ assets/                 resume.pdf goes here
   one. Useful while drafting.
 - **The chromatogram toy is illustrative**, labelled as such on the page. Its peaks come
   from a toy Gaussian equation in both `scripts/build.py` (`toy_curves`) and
-  `js/main.js` (`curves`). If you change one, change the other to match, or the
+  `docs/js/main.js` (`curves`). If you change one, change the other to match, or the
   no-JavaScript first frame will disagree with the live one.
 - **Themes.** Light and dark follow `prefers-color-scheme` by default; the header toggle
   overrides that and remembers the choice in `localStorage`. All colours are CSS custom
-  properties at the top of `css/style.css`.
+  properties at the top of `docs/css/style.css`.
 - **No trackers, no analytics, no cookies, no external requests.** The page loads nothing
   from a third party — no fonts, no CDN, no scripts. That is deliberate, and it is most of
   why it is fast.
@@ -97,5 +105,6 @@ Every key is required (use `""` or `[]` for the ones you don't need). The card w
 ## Deploying
 
 The repository is named `bhuvaneshkarthiknilavalagan.github.io`, so GitHub Pages serves
-it at <https://bhuvaneshkarthiknilavalagan.github.io/> from the root of the default
-branch. There is no workflow and nothing to configure beyond switching Pages on.
+it at <https://bhuvaneshkarthiknilavalagan.github.io/>. Pages is configured as
+**Settings → Pages → Deploy from a branch → `main` → `/docs`**. There is no workflow;
+pushing to `main` redeploys within a minute or two.

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generate index.html from content/content.json.
+"""Generate docs/index.html from content/content.json.
 
 content.json is the single source of truth. Edit it, then run:
 
     python3 scripts/build.py
 
-This writes index.html. Nothing else is generated; css/style.css and js/main.js
-are hand-written and committed as-is.
+This writes docs/index.html. Nothing else is generated; docs/css/style.css and
+docs/js/main.js are hand-written and committed as-is.
 """
 
 from __future__ import annotations
@@ -19,7 +19,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "content.json"
-OUT = ROOT / "index.html"
+# GitHub Pages serves this repo from /docs, so the generated site lives there.
+# Sources (content/, scripts/) stay at the repo root.
+OUTDIR = ROOT / "docs"
+OUT = OUTDIR / "index.html"
 
 # ---------------------------------------------------------------- helpers
 
@@ -50,7 +53,7 @@ def resume_btn(href: str, primary: bool = False) -> str:
     lazily on click and follows through.
     """
     cls = "btn btn-primary" if primary else "btn"
-    if (ROOT / href).exists():
+    if (OUTDIR / href).exists():
         return f'<a class="{cls}" href="{e(href)}" download>{icon("download")}Resume (PDF)</a>'
     return (
         f'<a class="{cls} resume-missing" href="{e(href)}" role="button" aria-disabled="true" '
@@ -702,5 +705,6 @@ def build() -> str:
 
 
 if __name__ == "__main__":
+    OUTDIR.mkdir(parents=True, exist_ok=True)
     OUT.write_text(build(), encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size:,} bytes)")
