@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Bhuvanesh Karthik Nilavalagan — Protein Purification & Characterization",
-    "description": "Bench scientist in protein purification and characterization (mAbs, bispecifics, Fc-fusions, VHHs), now learning computational and mechanistic modeling methods. Boston, MA.",
+    "title": "Bhuvanesh Karthik Nilavalagan — Protein Production & Purification",
+    "description": "Bhuvanesh Karthik Nilavalagan — bench scientist in protein production and purification (mAbs, bispecifics, Fc-fusions, VHHs), now learning computational and mechanistic modeling methods. Boston, MA.",
     "siteUrl": "https://bhuvaneshkarthiknilavalagan.github.io/"
   },
   "identity": {
@@ -13,9 +13,10 @@
       "github": "https://github.com/bhuvaneshkarthiknilavalagan",
       "resume": "assets/resume.pdf"
     },
-    "positioning": "Bench scientist in protein purification and characterization (mAbs, bispecifics, Fc-fusions, VHHs), now learning computational and mechanistic modeling methods. Interested in downstream and process development, analytical and assay development, and protein sciences.",
-    "heroNote": "The structure below is decorative — a stylised disulfide-rich domain cartoon, not a rendering of experimental coordinates.",
-    "availability": "Open to new roles"
+    "tagline": "Bench scientist in protein production and purification. Protein enthusiast.",
+    "positioning": "I purify and characterize mAbs, bispecifics, Fc-fusions and VHHs, and I'm now learning computational and mechanistic modeling methods. Interested in downstream and process development, analytical and assay development, and protein sciences.",
+    "availability": "Open to new roles",
+    "heroNote": "The structure below is decorative — a stylised disulfide-rich domain cartoon, not a rendering of experimental coordinates."
   },
   "education": [
     {
@@ -468,13 +469,12 @@
       "text": "I recovered an scFv under denaturing conditions and confirmed the mass by gel. I did not refold it, so I don't say I did. The boundary of a result is part of the result."
     }
   ],
-  "shelf": {
-    "title": "Currently reading / learning",
-    "placeholder": "[CONFIRM: books, papers, and courses to list here — see QUESTIONS.md]"
-  },
   "outsideLab": {
     "title": "Outside the lab",
-    "placeholder": "[CONFIRM: interests outside the lab — see QUESTIONS.md]"
+    "paragraphs": [
+      "I'm a photographer. I shoot film on a second-hand Fuji I found in an old market — nothing rare, just a camera that had a life before I got to it.",
+      "Mostly I point it at day-to-day things. The ordinary stuff never looks worth keeping at the time, which is exactly why I like photographing it: a year later it's the only honest record of what that stretch of life actually looked like. Document it while it still seems boring — same habit as the ELN, different subject."
+    ]
   },
   "about": {
     "paragraphs": [

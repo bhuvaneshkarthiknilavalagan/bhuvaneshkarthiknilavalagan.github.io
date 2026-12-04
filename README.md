@@ -49,17 +49,17 @@ scripts/build.py        generator (stdlib only, Python 3.8+)
 css/style.css           hand-written, edit freely
 js/main.js              theme toggle, purification stepper, chromatogram toy
 assets/                 resume.pdf goes here
-QUESTIONS.md            open questions and visible placeholders
 ```
 
 ## Things to know
 
-- **`assets/resume.pdf` is not in the repo yet.** Drop your PDF there and commit it. Until
-  it exists, the Resume buttons detect the missing file at page load and relabel
-  themselves ("Resume — email me for a copy") rather than serving a 404.
-- **`[CONFIRM: ...]` placeholders** render as visible highlighted text on the page. They
-  are deliberate — they mark facts that were not supplied. See `QUESTIONS.md`. Search the
-  JSON for `CONFIRM` to find them all.
+- **`assets/resume.pdf`** is the downloadable resume. `scripts/build.py` checks for it at
+  build time: if it is ever removed or renamed, the Resume buttons relabel themselves to
+  "Resume — email me for a copy" rather than serving a 404.
+- **`[CONFIRM: ...]` markers.** There are none left, but the renderer still understands
+  them: put `[CONFIRM: something]` anywhere in a string in `content.json` and it renders
+  as visible highlighted text, so a half-known fact can never be mistaken for a finished
+  one. Useful while drafting.
 - **The chromatogram toy is illustrative**, labelled as such on the page. Its peaks come
   from a toy Gaussian equation in both `scripts/build.py` (`toy_curves`) and
   `js/main.js` (`curves`). If you change one, change the other to match, or the

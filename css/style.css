@@ -173,6 +173,11 @@ section + section { border-top: 1px solid var(--border); }
 @media (min-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3rem; } }
 
 .hero h1 { margin-bottom: .35rem; }
+.hero .tagline {
+  font-size: clamp(1.05rem, .95rem + .5vw, 1.3rem);
+  font-weight: 650; line-height: 1.35; letter-spacing: -.01em;
+  color: var(--accent-text); max-width: 26ch; margin: 0 0 .6rem;
+}
 .hero .hero-loc { color: var(--text-faint); font-size: .95rem; margin: 0 0 1.25rem; }
 .hero .positioning { font-size: 1.1rem; color: var(--text-muted); max-width: var(--measure); }
 .hero .seeking {
@@ -416,12 +421,21 @@ section + section { border-top: 1px solid var(--border); }
 
 /* ---------- placeholders ---------- */
 
-.placeholder-box {
-  border: 1px dashed var(--border-strong); background: var(--bg-sunken);
-  border-radius: var(--radius); padding: 1.1rem;
-}
-.placeholder-box h3 { font-size: 1rem; margin-bottom: .35rem; }
-.placeholder-box p { margin: 0; color: var(--text-faint); font-size: .9rem; }
+/* outside the lab */
+
+.outside { display: grid; gap: 1.25rem; align-items: center; }
+@media (min-width: 680px) { .outside { grid-template-columns: 7rem minmax(0, 1fr); gap: 1.75rem; } }
+.outside h3 { font-size: 1.05rem; margin-bottom: .5rem; }
+.outside p { color: var(--text-muted); margin: 0 0 .75rem; max-width: var(--measure); }
+.outside p:last-child { margin-bottom: 0; }
+.outside-art { display: flex; justify-content: flex-start; }
+.cam { width: 6.5rem; height: auto; display: block; }
+.cam-body { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3.5; stroke-linejoin: round; }
+.cam-lens { fill: none; stroke: var(--accent); stroke-width: 3.5; }
+.cam-dot { fill: var(--accent-2); }
+
+/* Kept so a [CONFIRM: ...] marker stays visible if one is ever added back
+   to content.json. Nothing on the page uses it today. */
 .confirm {
   background: var(--accent-2-soft); color: var(--accent-2);
   border: 1px dashed var(--accent-2); border-radius: 4px;

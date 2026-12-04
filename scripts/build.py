@@ -450,23 +450,25 @@ def render_toy(toy) -> str:
 </div>"""
 
 
-def render_placeholder(block) -> str:
-    """Either a visible placeholder string, or a real list once it's filled in."""
-    items = block.get("items")
-    if items:
-        lis = "".join(
-            "<li><strong>{}</strong>{}{}</li>".format(
-                e(it.get("title", "")),
-                " — " + e(it["author"]) if it.get("author") else "",
-                '<br><span class="hint">' + e(it["note"]) + "</span>" if it.get("note") else "",
-            )
-            for it in items
-        )
-        return f'<div class="card"><h3>{e(block["title"])}</h3><ul class="bullets">{lis}</ul></div>'
-    return f"""<div class="placeholder-box">
-  <h3>{e(block['title'])}</h3>
-  <p>{rich(block['placeholder'])}</p>
-</div>"""
+def render_outside(block) -> str:
+    """The outside-the-lab section: a real card, with a small film-camera accent."""
+    ps = "".join(f"<p>{e(x)}</p>" for x in block["paragraphs"])
+    cam = """<svg viewBox="0 0 120 96" role="img" aria-labelledby="cam-title" class="cam">
+  <title id="cam-title">A line drawing of a small film camera</title>
+  <path class="cam-body" d="M8 26h18l8-10h36l8 10h34a6 6 0 0 1 6 6v46a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6z"/>
+  <circle class="cam-lens" cx="60" cy="56" r="21"/>
+  <circle class="cam-lens" cx="60" cy="56" r="12"/>
+  <circle class="cam-dot" cx="60" cy="56" r="3.5"/>
+  <circle class="cam-dot" cx="99" cy="37" r="3"/>
+  <rect class="cam-body" x="14" y="34" width="16" height="7" rx="3"/>
+</svg>"""
+    return f'''<div class="card outside">
+  <div class="outside-art">{cam}</div>
+  <div class="outside-text">
+    <h3>{e(block["title"])}</h3>
+    {ps}
+  </div>
+</div>'''
 
 
 def render_lessons(lessons) -> str:
@@ -485,14 +487,14 @@ def jsonld(d) -> str:
         "name": idy["name"],
         "url": d["meta"]["siteUrl"],
         "email": "mailto:" + idy["email"],
-        "jobTitle": "Bench scientist, protein purification and characterization",
-        "description": idy["positioning"],
+        "jobTitle": "Bench scientist, protein production and purification",
+        "description": d["meta"]["description"],
         "address": {"@type": "PostalAddress", "addressLocality": "Boston", "addressRegion": "MA", "addressCountry": "US"},
         "alumniOf": [
             {"@type": "CollegeOrUniversity", "name": ed["school"]} for ed in d["education"]
         ],
         "knowsAbout": [
-            "Protein purification", "Downstream process development", "Chromatography",
+            "Protein production", "Protein purification", "Downstream process development", "Chromatography",
             "Monoclonal antibodies", "Bispecific antibodies", "Fc-fusion proteins",
             "VHH / nanobodies", "Analytical development", "Assay development",
             "Protein characterization",
@@ -520,7 +522,6 @@ def build() -> str:
         ("contact", "Contact", False),
     ]
 
-    shelf = d["shelf"]
     outside = d["outsideLab"]
     about_ps = "".join(f"<p>{rich(p)}</p>" for p in d["about"]["paragraphs"])
 
@@ -569,6 +570,7 @@ def build() -> str:
     <div>
       <p class="seeking"><span class="dot"></span> {e(idy["availability"])}</p>
       <h1 id="name">{e(idy['name'])}</h1>
+      <p class="tagline">{e(idy['tagline'])}</p>
       <p class="hero-loc">{e(idy['location'])}</p>
       <p class="positioning">{rich(idy['positioning'])}</p>
       <div class="hero-actions">
@@ -662,9 +664,8 @@ def build() -> str:
       <h2 id="about-h">About</h2>
     </div>
     <div class="about">{about_ps}</div>
-    <div class="grid-2" style="margin-top:2rem">
-      {render_placeholder(shelf)}
-      {render_placeholder(outside)}
+    <div style="margin-top:2rem">
+      {render_outside(outside)}
     </div>
   </div>
 </section>
