@@ -68,7 +68,7 @@
       "org": "Stelis Biopharma",
       "orgNote": "biologics CDMO",
       "location": "Bengaluru, India",
-      "dates": "[CONFIRM: Jul 2023 – Aug 2023 or Jul 2022]",
+      "dates": "Jul 2023 – Aug 2023",
       "bullets": [
         "Observed and assisted with cGMP downstream operations, including liquid chromatography and tangential flow filtration (TFF)",
         "Supported upstream optimization on single-use bioreactors, monitoring pH, dissolved oxygen, and temperature",
@@ -91,7 +91,7 @@
     {
       "id": "vwf",
       "title": "Structure-Guided Antibody Epitope Assessment of von Willebrand Factor Domains",
-      "context": "AI-Powered Biotech Workflows course, Northeastern University; guided by Sudhakar Prabakaran [CONFIRM spelling]",
+      "context": "AI-Powered Biotech Workflows course, Northeastern University",
       "dates": "Sep 2026 – present · in progress",
       "status": "In progress",
       "whatItIs": "A structural question asked computationally: is the integrin-binding RGD loop in the C4 domain of von Willebrand Factor exposed enough for an antibody to reach it?",
