@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Bhuvanesh Karthik Nilavalagan — Protein Production & Purification",
-    "description": "Bhuvanesh Karthik Nilavalagan — bench scientist in protein production and purification, now learning computational and mechanistic modeling methods. Boston, MA.",
+    "title": "Bhuvanesh Karthik Nilavalagan | Protein Production & Purification",
+    "description": "Bhuvanesh Karthik Nilavalagan, a bench scientist in protein production and purification, now learning computational and mechanistic modeling. Based in Boston, MA.",
     "siteUrl": "https://bhuvaneshkarthiknilavalagan.github.io/"
   },
   "identity": {
@@ -13,10 +13,15 @@
       "github": "https://github.com/bhuvaneshkarthiknilavalagan",
       "resume": "assets/resume.pdf"
     },
-    "tagline": "Bench scientist in protein production and purification. Protein enthusiast.",
-    "positioning": "A bench background across protein expression, purification and characterization — and the troubleshooting in between. I'm now learning computational and mechanistic modeling methods. Interested in downstream and process development, analytical and assay development, and protein sciences.",
     "availability": "Open to new roles",
-    "heroNote": "The structure below is decorative — a stylised disulfide-rich domain cartoon, not a rendering of experimental coordinates."
+    "tagline": "Bench scientist in protein production and purification. Protein enthusiast.",
+    "positioning": "I work at the bench on protein expression, purification and characterization, plus a fair amount of troubleshooting when something stops behaving.",
+    "heroPoints": [
+      "Downstream purification and the analytics that tell you whether a step worked",
+      "Learning mechanistic modeling, structure prediction and design of experiments",
+      "Looking for roles in downstream and process development, analytical and assay development, or protein sciences"
+    ],
+    "heroNote": "Decorative line drawing, not a rendering of experimental coordinates."
   },
   "education": [
     {
@@ -25,11 +30,7 @@
       "location": "Boston, MA",
       "dates": "Sep 2024 – Dec 2026",
       "detail": "GPA 3.8/4.0",
-      "coursework": [
-        "Experimental Design / Biostatistics",
-        "AI-Powered Biotech Workflows",
-        "CGMP Statutes and Regulations"
-      ]
+      "coursework": ["Experimental Design / Biostatistics", "AI-Powered Biotech Workflows", "CGMP Statutes and Regulations"]
     },
     {
       "degree": "B.Tech Industrial Biotechnology",
@@ -37,13 +38,7 @@
       "location": "Chennai, India",
       "dates": "Jul 2020 – Apr 2024",
       "detail": "",
-      "coursework": [
-        "Protein Engineering",
-        "Biochemistry",
-        "Microbiology",
-        "Downstream Processing",
-        "Bioprocess Engineering"
-      ]
+      "coursework": ["Protein Engineering", "Biochemistry", "Microbiology", "Downstream Processing", "Bioprocess Engineering"]
     }
   ],
   "experience": [
@@ -56,16 +51,16 @@
       "bullets": [
         "Purified mAbs, bispecifics, VHHs, and Fc-fusions on multi-step ÄKTA workflows (Protein A, ion exchange, SEC, HIC), supplying protein for in vitro and in vivo studies",
         "Improved purity and recovery by tailoring polishing steps per format and screening conditions in parallel on 96-well Protein A plates",
-        "Ran transient transfections and harvested/clarified CHO and HEK293 cultures from 24-well plates up to 1 L; prepared plasmid DNA (midi, maxi, giga) and verified constructs by sequence analysis in Geneious",
+        "Ran transient transfections and harvested and clarified CHO and HEK293 cultures from 24-well plates up to 1 L; prepared plasmid DNA (midi, maxi, giga) and verified constructs by sequence analysis in Geneious",
         "Characterized product quality with SEC-HPLC, CE-SDS (LabChip), UV-Vis, DSF, and DLS (Prometheus Panta); used Octet BLI with different biosensor chemistries for binding and dissociation kinetics; assisted with SPR",
-        "Built and validated ELISA binding assays by plate-based multi-factor optimization when a published method failed in our system; adopted as an internal method",
+        "Built and validated ELISA binding assays by plate-based multi-factor optimization when a published method failed in our system, and it was adopted as an internal method",
         "Resolved a clipped in-house reagent: confirmed truncation by outsourced mass spectrometry (DNA verification ruled out a construct problem), screened resins, and proposed a VHH-based resin that captured the full-length protein, which avoided outsourcing. I did not determine why it clipped.",
         "Packed, equilibrated, and sanitized columns; maintained shared ÄKTA systems; documented every run in Benchling ELN",
         "Supported several programs at once and presented process and analytical data to project teams"
       ]
     },
     {
-      "role": "Intern — Process Development (DS/DP/QC rotation)",
+      "role": "Intern, Process Development (DS/DP/QC rotation)",
       "org": "Stelis Biopharma",
       "orgNote": "biologics CDMO",
       "location": "Bengaluru, India",
@@ -91,123 +86,121 @@
   "projects": [
     {
       "id": "vwf",
+      "icon": "helix",
       "title": "Structure-Guided Antibody Epitope Assessment of von Willebrand Factor Domains",
       "context": "AI-Powered Biotech Workflows course, Northeastern University",
-      "dates": "Sep 2026 – present · in progress",
+      "dates": "Sep 2026 to present",
       "status": "In progress",
-      "whatItIs": "A structural question asked computationally: is the integrin-binding RGD loop in the C4 domain of von Willebrand Factor exposed enough for an antibody to reach it?",
+      "whatItIs": "A structural question asked with public data instead of experiments: is the integrin-binding RGD loop in the C4 domain of von Willebrand Factor exposed enough for an antibody to reach it?",
       "whatIDid": [
-        "Structural survey of the available experimental evidence: 48 PDB entries, of which the C4 domain is covered only by the NMR structure 6FWN",
-        "Built a ColabFold AlphaFold2 model of C4 — mean pLDDT 91.5 — which reproduces all five disulfides seen in 6FWN",
-        "Measured the exposed surface of the RGD loop across the 20 NMR models: about 1,174 Å², against a typical antibody footprint of 600–900 Å²",
-        "Compared this with the caplacizumab site on the A1 domain as a reference point for a target that is known to be druggable by an antibody"
+        "Surveyed what experimental structures actually exist. There are 48 PDB entries for VWF, and only one of them, the NMR structure 6FWN, covers C4.",
+        "Built a ColabFold AlphaFold2 model of C4. Mean pLDDT came out at 91.5, and it reproduces all five disulfides seen in 6FWN.",
+        "Measured how much of the RGD loop is exposed across the 20 NMR models. It comes to about 1,174 Å², against a typical antibody footprint of 600 to 900 Å².",
+        "Compared that with the caplacizumab site on the A1 domain, as a reference point for a target antibodies are known to hit."
       ],
-      "whatILearned": "How much of an epitope-accessibility argument can be built from public structures alone — and exactly where that argument stops and experiments have to start.",
-      "limits": "Entirely computational and unvalidated. No binding, no expression, no experimental confirmation of any kind. Predicted structures and solvent-accessible surface are hypotheses to test, not results.",
+      "whatILearned": "How far you can get on an epitope accessibility question using nothing but public structures, and where that stops being enough.",
+      "limits": "All of this is computational and none of it is validated. No binding data, no expression, no experimental confirmation of any kind. Predicted structures and surface areas are a hypothesis to test, not a result.",
       "inProgress": [
-        "C3–C4–C5 multi-domain prediction",
+        "C3 to C5 multi-domain prediction",
         "Single-cell co-expression of VWF and integrins",
         "Spatial transcriptomics",
         "Integrin docking",
         "N2546 glycosylation check"
       ],
       "buttons": [
-        {
-          "label": "View live analysis",
-          "href": "https://bhuvaneshkarthiknilavalagan.github.io/vwf-assessment/",
-          "primary": true
-        },
-        {
-          "label": "GitHub repo",
-          "href": "https://github.com/bhuvaneshkarthiknilavalagan/vwf-assessment",
-          "primary": false
-        }
+        { "label": "View live analysis", "href": "https://bhuvaneshkarthiknilavalagan.github.io/vwf-assessment/", "primary": true },
+        { "label": "GitHub repo", "href": "https://github.com/bhuvaneshkarthiknilavalagan/vwf-assessment", "primary": false }
       ]
     },
     {
       "id": "multiomics",
-      "title": "Multi-omics target triage (RNA, protein, GWAS) in lung adenocarcinoma",
-      "context": "Northeastern course project",
+      "icon": "flask",
+      "title": "Multi-omics target triage in lung adenocarcinoma",
+      "context": "Northeastern course project, using public CPTAC data",
       "dates": "",
       "status": "",
-      "whatItIs": "A triage pass over public CPTAC data — 213 patients, 111 tumor and 102 matched normal — asking which candidate targets hold up when you look at RNA, protein, and genetic evidence together rather than one layer at a time.",
+      "whatItIs": "A first pass over 213 patients, 111 tumour and 102 matched normal, asking which candidate targets still hold up when you check RNA, protein and genetic evidence together rather than one layer at a time.",
       "whatIDid": [
-        "Computed log2 fold changes and t-tests across layers; 154 genes carried evidence in all three",
-        "Found 73% of those concordant between RNA and protein and 27% discordant — possibly post-transcriptional regulation, which I did not test",
-        "Used ESM C embeddings with a classifier for antibody vs small-molecule tractability, validated on held-out protein families (AUROC 0.74 — moderate, not decisive)",
-        "Checked candidate structures with AlphaFold and pLDDT"
+        "Ran log2 fold changes and t-tests across all three layers. 154 genes carried evidence in every one.",
+        "Of those, 73% agreed between RNA and protein and 27% did not. Post-transcriptional regulation would explain the gap, but I did not test for it.",
+        "Used ESM C embeddings with a classifier to estimate antibody versus small-molecule tractability, then checked it on held-out protein families. AUROC was 0.74, which is moderate.",
+        "Looked at AlphaFold models and pLDDT for the candidates that survived."
       ],
-      "whatILearned": "That agreement across layers is a filter, not proof, and that a moderate AUROC is a reason to keep a candidate in the pile rather than to call it.",
-      "limits": "Per the course assignment, the coding was AI-assisted; the biology, the choices, and the interpretation are mine. Public data only; nothing experimentally followed up.",
+      "whatILearned": "Agreement across three layers narrows a list down, but it does not prove anything. An AUROC of 0.74 is a reason to keep a candidate around, not a reason to pick it.",
+      "limits": "The coding was AI-assisted, which the course assignment allowed for. The biology, the choices and the interpretation are mine. Public data only, and nothing was followed up experimentally.",
       "inProgress": [],
       "buttons": []
     },
     {
       "id": "cadet",
-      "title": "In silico mechanistic model of cation-exchange chromatography",
-      "context": "Self-directed learning study, CADET-Process",
+      "icon": "column",
+      "title": "In silico model of cation-exchange chromatography",
+      "context": "Self-directed learning study with CADET-Process",
       "dates": "",
       "status": "Learning study",
-      "whatItIs": "A general rate model with steric mass action binding, built to understand what the equations actually do when you turn the knobs on an IEX step.",
+      "whatItIs": "A general rate model with steric mass action binding, built mostly so I would understand what the equations do when you start changing things on an IEX step.",
       "whatIDid": [
-        "Set up four components — salt, mAb monomer, aggregate, and host cell protein",
-        "Simulated load, wash, and a 50–500 mM salt gradient",
-        "Read the resulting peak positions and overlaps against what I would expect at the bench"
+        "Set up four components: salt, mAb monomer, aggregate and host cell protein.",
+        "Simulated a load, a wash, and a salt gradient from 50 to 500 mM.",
+        "Compared where the peaks landed against what I would expect to see at the bench."
       ],
-      "whatILearned": "That a mechanistic model is a way of making your assumptions explicit — the moment you have to supply a parameter, you find out what you were guessing.",
-      "limits": "Literature parameters only. Not calibrated and not validated against any run of mine. Next step is to fit it to gradient-elution data and test it on a held-out run.",
+      "whatILearned": "Building the model forces you to put a number on everything, and that is when you find out which parts you were guessing at.",
+      "limits": "Literature parameters throughout. It is not calibrated and not validated against any run of mine. The next step is fitting it to gradient elution data and testing it on a run I held back.",
       "inProgress": [],
       "buttons": []
     },
     {
       "id": "metagenomics",
+      "icon": "microscope",
       "title": "Metagenomic and whole-genome sequencing of reptile skin and shell microbes",
       "context": "Applied Research course, group project",
       "dates": "",
       "status": "",
-      "whatItIs": "Our group sampled the skin and shell microbial communities of captive snakes and turtles and sequenced what we could culture and extract.",
+      "whatItIs": "Our group sampled the skin and shell microbial communities of captive snakes and turtles, then sequenced whatever we could culture and extract.",
       "whatIDid": [
-        "Our group collected 21 swabs from 6 snake and turtle species",
-        "Isolated and restreaked 75+ bacterial and fungal colonies",
-        "Extracted gDNA with Qubit quantification, and used whole-genome amplification for low-input samples",
-        "Prepared barcoded Nanopore libraries by PCR, sequenced on MinION, and assembled long reads with Flye"
+        "Our group collected 21 swabs from 6 snake and turtle species.",
+        "Isolated and restreaked more than 75 bacterial and fungal colonies.",
+        "Extracted gDNA with Qubit quantification, and used whole genome amplification where the input was too low.",
+        "Prepared barcoded Nanopore libraries by PCR, sequenced on MinION, and assembled the long reads with Flye."
       ],
-      "whatILearned": "How much of sequencing quality is decided upstream, at extraction and library prep, before any read exists.",
-      "limits": "A group project — the work and the results belong to the team, not to me alone.",
+      "whatILearned": "Most of what decides sequencing quality happens at extraction and library prep, well before you have a single read to look at.",
+      "limits": "A group project. The work and the results belong to the team, not to me alone.",
       "inProgress": [],
       "buttons": []
     },
     {
       "id": "scfv",
+      "icon": "bioreactor",
       "title": "Bioreactor scale-up and purification of an anti-W. bancrofti scFv",
-      "context": "B.Tech thesis, Spic Laboratories, Anna University",
-      "dates": "Jan – May 2024",
+      "context": "B.Tech thesis at Spic Laboratories, Anna University",
+      "dates": "Jan to May 2024",
       "status": "",
-      "whatItIs": "Taking an scFv against Wuchereria bancrofti out of a shake flask and into a bioreactor, then getting it back out of inclusion bodies.",
+      "whatItIs": "Taking an scFv against Wuchereria bancrofti out of a shake flask, into a bioreactor, and then back out of inclusion bodies.",
       "whatIDid": [
-        "Expressed in E. coli BL21(DE3), scaled from a flask to a 2 L bioreactor in batch mode with IPTG induction",
-        "Found the product in inclusion bodies; solubilized in 8 M urea",
-        "Captured by IMAC under denaturing conditions",
-        "Confirmed the expected 31 kDa band by SDS-PAGE"
+        "Expressed in E. coli BL21(DE3) and scaled from a flask to a 2 L bioreactor, batch mode with IPTG induction.",
+        "Found the product in inclusion bodies and solubilized it in 8 M urea.",
+        "Captured it by IMAC under denaturing conditions.",
+        "Confirmed the expected 31 kDa band by SDS-PAGE."
       ],
-      "whatILearned": "That expression and recovery are different problems, and that solving the first one well can hand you the second.",
-      "limits": "The protein was recovered denatured. I did not refold it and did not show it was folded or active, and I am not claiming a yield figure. On-column refolding was the intended next step.",
+      "whatILearned": "Getting a protein expressed and getting it back in a usable state are two different problems, and solving the first one well can hand you the second.",
+      "limits": "The protein came off denatured. I did not refold it and did not show it was folded or active, and I am not quoting a yield. On-column refolding was meant to be the next step.",
       "inProgress": [],
       "buttons": []
     },
     {
       "id": "nullresult",
-      "title": "An experiment that didn't work: Phusion polymerase IPTG induction screen",
+      "icon": "gel",
+      "title": "An experiment that did not work: Phusion polymerase IPTG screen",
       "context": "Team mini project, 2023",
       "dates": "2023",
       "status": "Null result",
       "whatItIs": "A small team screen to find the best IPTG concentration for inducing Phusion polymerase expression.",
       "whatIDid": [
-        "The team ran parallel cultures at four IPTG concentrations: 0.25, 0.5, 0.75, and 1.0 mM",
-        "Analysed the lysates by SDS-PAGE"
+        "The team ran parallel cultures at four IPTG concentrations: 0.25, 0.5, 0.75 and 1.0 mM.",
+        "Ran the lysates out on SDS-PAGE."
       ],
-      "whatILearned": "The gel showed no clear difference between induced and uninduced lanes, so no optimum could be chosen. We wrote it up that way and recommended repeating the screen with more reagent rather than reading a preference into bands that weren't there.",
-      "limits": "A negative, underpowered result, and a team effort — the credit for running it belongs to the whole group.",
+      "whatILearned": "The gel showed no clear difference between induced and uninduced lanes, so there was no optimum to choose. We wrote it up that way and recommended repeating the screen with more reagent, instead of reading a preference into bands that were not there.",
+      "limits": "A negative result from an underpowered experiment, and a team effort. The credit for running it belongs to the whole group.",
       "inProgress": [],
       "buttons": []
     }
@@ -215,7 +208,7 @@
   "skillsLegend": {
     "Hands-on": "I have run this myself, repeatedly, and can troubleshoot it.",
     "Assisted": "I have worked on this alongside someone who owned it.",
-    "Learning": "I am actively learning this now; not yet independent.",
+    "Learning": "I am actively learning this now and am not yet independent.",
     "Trained": "I have been formally trained on this but have limited independent runs.",
     "Observed": "I have watched this done and helped where asked."
   },
@@ -223,264 +216,122 @@
     {
       "group": "Purification",
       "items": [
-        {
-          "name": "ÄKTA + UNICORN",
-          "level": "Hands-on"
-        },
-        {
-          "name": "Protein A",
-          "level": "Hands-on"
-        },
-        {
-          "name": "IMAC",
-          "level": "Hands-on"
-        },
-        {
-          "name": "Ion exchange",
-          "level": "Hands-on"
-        },
-        {
-          "name": "SEC",
-          "level": "Hands-on"
-        },
-        {
-          "name": "HIC",
-          "level": "Hands-on"
-        },
-        {
-          "name": "UF/DF (TFF)",
-          "level": "Hands-on"
-        },
-        {
-          "name": "Centrifugation & filtration",
-          "level": "Hands-on"
-        },
-        {
-          "name": "Column packing & cleaning",
-          "level": "Hands-on"
-        }
+        { "name": "ÄKTA and UNICORN", "level": "Hands-on" },
+        { "name": "Protein A", "level": "Hands-on" },
+        { "name": "IMAC", "level": "Hands-on" },
+        { "name": "Ion exchange", "level": "Hands-on" },
+        { "name": "SEC", "level": "Hands-on" },
+        { "name": "HIC", "level": "Hands-on" },
+        { "name": "UF/DF (TFF)", "level": "Hands-on" },
+        { "name": "Centrifugation and filtration", "level": "Hands-on" },
+        { "name": "Column packing and cleaning", "level": "Hands-on" }
       ]
     },
     {
       "group": "Analytics",
       "items": [
-        {
-          "name": "SEC-HPLC",
-          "level": "Hands-on"
-        },
-        {
-          "name": "CE-SDS (LabChip)",
-          "level": "Hands-on"
-        },
-        {
-          "name": "SDS-PAGE",
-          "level": "Hands-on"
-        },
-        {
-          "name": "Western blot",
-          "level": "Hands-on"
-        },
-        {
-          "name": "UV-Vis (A280)",
-          "level": "Hands-on"
-        },
-        {
-          "name": "DSF / DLS",
-          "level": "Hands-on"
-        },
-        {
-          "name": "Octet BLI",
-          "level": "Hands-on"
-        },
-        {
-          "name": "ELISA",
-          "level": "Hands-on"
-        },
-        {
-          "name": "SPR",
-          "level": "Assisted"
-        },
-        {
-          "name": "qPCR",
-          "level": "Trained"
-        }
+        { "name": "SEC-HPLC", "level": "Hands-on" },
+        { "name": "CE-SDS (LabChip)", "level": "Hands-on" },
+        { "name": "SDS-PAGE", "level": "Hands-on" },
+        { "name": "Western blot", "level": "Hands-on" },
+        { "name": "UV-Vis (A280)", "level": "Hands-on" },
+        { "name": "DSF and DLS", "level": "Hands-on" },
+        { "name": "Octet BLI", "level": "Hands-on" },
+        { "name": "ELISA", "level": "Hands-on" },
+        { "name": "SPR", "level": "Assisted" },
+        { "name": "qPCR", "level": "Trained" }
       ]
     },
     {
-      "group": "Molecular & cell",
+      "group": "Molecular and cell",
       "items": [
-        {
-          "name": "Plasmid preps (midi/maxi/giga)",
-          "level": "Hands-on"
-        },
-        {
-          "name": "PCR",
-          "level": "Hands-on"
-        },
-        {
-          "name": "gDNA extraction",
-          "level": "Hands-on"
-        },
-        {
-          "name": "Nanopore library prep",
-          "level": "Hands-on"
-        },
-        {
-          "name": "Transformation",
-          "level": "Hands-on"
-        },
-        {
-          "name": "HEK293 culture",
-          "level": "Hands-on"
-        },
-        {
-          "name": "CHO culture",
-          "level": "Hands-on"
-        },
-        {
-          "name": "E. coli culture",
-          "level": "Hands-on"
-        }
+        { "name": "Plasmid preps (midi, maxi, giga)", "level": "Hands-on" },
+        { "name": "PCR", "level": "Hands-on" },
+        { "name": "gDNA extraction", "level": "Hands-on" },
+        { "name": "Nanopore library prep", "level": "Hands-on" },
+        { "name": "Transformation", "level": "Hands-on" },
+        { "name": "HEK293 culture", "level": "Hands-on" },
+        { "name": "CHO culture", "level": "Hands-on" },
+        { "name": "E. coli culture", "level": "Hands-on" }
       ]
     },
     {
       "group": "Computational",
       "items": [
-        {
-          "name": "Python",
-          "level": "Hands-on"
-        },
-        {
-          "name": "JMP",
-          "level": "Hands-on"
-        },
-        {
-          "name": "GraphPad Prism",
-          "level": "Hands-on"
-        },
-        {
-          "name": "Excel",
-          "level": "Hands-on"
-        },
-        {
-          "name": "ESM C embeddings",
-          "level": "Hands-on"
-        },
-        {
-          "name": "AlphaFold / ColabFold",
-          "level": "Hands-on"
-        },
-        {
-          "name": "Geneious",
-          "level": "Hands-on"
-        },
-        {
-          "name": "CADET-Process",
-          "level": "Learning"
-        }
+        { "name": "Python", "level": "Hands-on" },
+        { "name": "JMP", "level": "Hands-on" },
+        { "name": "GraphPad Prism", "level": "Hands-on" },
+        { "name": "Excel", "level": "Hands-on" },
+        { "name": "ESM C embeddings", "level": "Hands-on" },
+        { "name": "AlphaFold and ColabFold", "level": "Hands-on" },
+        { "name": "Geneious", "level": "Hands-on" },
+        { "name": "CADET-Process", "level": "Learning" }
       ]
     },
     {
-      "group": "Documentation & quality",
+      "group": "Documentation and quality",
       "items": [
-        {
-          "name": "Benchling ELN",
-          "level": "Hands-on"
-        },
-        {
-          "name": "SOPs",
-          "level": "Hands-on"
-        },
-        {
-          "name": "Technical reports",
-          "level": "Hands-on"
-        },
-        {
-          "name": "CGMP (coursework)",
-          "level": "Learning"
-        }
+        { "name": "Benchling ELN", "level": "Hands-on" },
+        { "name": "SOPs", "level": "Hands-on" },
+        { "name": "Technical reports", "level": "Hands-on" },
+        { "name": "CGMP (coursework)", "level": "Learning" }
       ]
     },
     {
       "group": "Exposure",
       "items": [
-        {
-          "name": "Cryo-EM — shadowed one experiment, helped with grid freezing",
-          "level": "Observed"
-        }
+        { "name": "Cryo-EM. Shadowed one experiment and helped with grid freezing.", "level": "Observed" }
       ]
     }
   ],
-  "learningNow": [
-    "Mechanistic modeling",
-    "Design of experiments",
-    "Process development"
-  ],
+  "learningNow": ["Mechanistic modeling", "Design of experiments", "Process development"],
   "purificationSteps": [
-    {
-      "title": "Harvest",
-      "text": "Cells have made the protein. Now you have a bioreactor of cells, media, and everything else they produced."
-    },
-    {
-      "title": "Clarify",
-      "text": "Centrifuge and filter away cells and debris, so the chromatography column sees liquid rather than solids."
-    },
-    {
-      "title": "Capture",
-      "text": "Protein A — or IMAC for a tagged protein — binds your product and lets almost everything else flow past."
-    },
-    {
-      "title": "Polish",
-      "text": "Ion exchange, HIC, or SEC separate what is left: aggregates, fragments, host cell protein."
-    },
-    {
-      "title": "Formulate",
-      "text": "Buffer-exchange by TFF into the final formulation and concentrate to target."
-    },
-    {
-      "title": "Characterize",
-      "text": "SEC-HPLC, CE-SDS, A280, DSF, DLS. Purity, identity, concentration, stability — before anyone uses it."
-    }
+    { "title": "Harvest", "text": "The cells have made the protein. What you have is a vessel full of cells, media and everything else they produced." },
+    { "title": "Clarify", "text": "Spin and filter the solids away, so the column sees liquid instead of debris." },
+    { "title": "Capture", "text": "Protein A, or IMAC for a tagged protein, grabs your product and lets most of the rest flow past." },
+    { "title": "Polish", "text": "Ion exchange, HIC or SEC separate out what is left: aggregates, fragments, host cell protein." },
+    { "title": "Formulate", "text": "Buffer exchange by TFF into the final formulation, then concentrate to target." },
+    { "title": "Characterize", "text": "SEC-HPLC, CE-SDS, A280, DSF, DLS. Purity, identity, concentration and stability, before anyone uses it." }
   ],
   "chromatogramToy": {
     "title": "Chromatogram toy",
-    "label": "Illustrative model — not my data.",
-    "blurb": "A simple, hand-written illustration of how gradient slope and protein charge change where species elute on a cation exchanger. The peaks are drawn from a toy equation, not from a simulation and not from any run of mine. Real behaviour depends on resin, residence time, load density, and much else this ignores."
+    "label": "Illustrative model, not my data",
+    "blurb": "A simple drawing of how gradient slope and protein charge change where things come off a cation exchanger. The peaks come from a toy equation. It is not a simulation and it is not from any run of mine. Real behaviour depends on resin, residence time, load density and plenty else this ignores."
   },
   "lessons": [
     {
       "title": "Confirm with a second method",
-      "text": "When an in-house reagent looked clipped, the gel was a hypothesis. Mass spectrometry confirmed the truncation, and sequence verification ruled out the construct. Two methods disagreeing is information; one method alone is a guess."
+      "text": "When an in-house reagent looked clipped, the gel was only a hypothesis. Mass spectrometry confirmed the truncation, and sequence verification ruled out the construct. One method on its own is a guess."
     },
     {
       "title": "Report weak results honestly",
-      "text": "An IPTG induction screen gave four conditions and no clear difference. The useful output was saying so and asking to repeat it — not picking a lane and calling it an optimum."
+      "text": "An IPTG induction screen gave four conditions and no clear winner. The useful thing was saying so and asking to repeat it, instead of picking a lane and calling it an optimum."
     },
     {
       "title": "Document so someone else can repeat it",
-      "text": "Every run went into the ELN with the conditions, not just the outcome. The test is whether a colleague could reproduce the run from the entry without asking me anything."
+      "text": "Every run went into the ELN with the conditions, not just the outcome. The test I use is whether a colleague could rerun it from the entry without asking me anything."
     },
     {
-      "title": "When the published method fails, optimize rather than abandon",
-      "text": "A literature ELISA that didn't work in our system wasn't a dead end. Varying the factors systematically on plates turned it into a method we kept."
+      "title": "When the published method fails, optimize instead of giving up",
+      "text": "A literature ELISA that did not work in our system was not a dead end. Varying the factors systematically on plates turned it into a method we kept using."
     },
     {
-      "title": "Know what you didn't show",
-      "text": "I recovered an scFv under denaturing conditions and confirmed the mass by gel. I did not refold it, so I don't say I did. The boundary of a result is part of the result."
+      "title": "Be clear about what you did not show",
+      "text": "I recovered an scFv under denaturing conditions and confirmed the mass by gel. I did not refold it, so I do not say I did."
     }
   ],
   "outsideLab": {
     "title": "Outside the lab",
     "paragraphs": [
-      "I'm a photographer. I shoot film on a well-used Fuji I found in an old market — nothing rare, just a camera that had a life before I got to it.",
-      "Mostly I point it at day-to-day things. The ordinary stuff never looks worth keeping at the time, which is exactly why I like photographing it: a year later it's the only honest record of what that stretch of life actually looked like. Document it while it still seems boring — same habit as the ELN, different subject."
+      "I'm a photographer. I shoot film on a well-used Fuji I found in an old market. Nothing rare, just a camera that had a life before I got to it.",
+      "Mostly I point it at everyday things. The ordinary stuff never looks worth keeping at the time, which is exactly why I like photographing it. A year later it turns out to be the only honest record of what that stretch of life actually looked like."
     ]
   },
   "about": {
     "paragraphs": [
-      "I am a bench scientist who likes the part of protein work where something stops behaving and you have to find out why. My background is protein science generally — expression, purification, characterization — and most of my hands-on time has been downstream: ÄKTA runs, polishing steps, and the analytics that tell you whether the step worked.",
-      "Lately I have been learning the computational side: mechanistic models of chromatography, structure prediction, and the kind of target triage where several kinds of evidence have to be weighed against each other. I am not a computational biologist and I don't present myself as one. I am a bench scientist who wants to understand the models well enough to know when to trust them.",
-      "I finish my M.S. at Northeastern in December 2026 and I am looking for roles in downstream and process development, analytical and assay development, or protein sciences."
+      "I'm a bench scientist, and the part of protein work I like most is when something stops behaving and you have to work out why. My background is protein science generally, expression through purification to characterization, and most of my hands-on time has been downstream: ÄKTA runs, polishing steps, and the analytics that tell you whether the step actually worked.",
+      "Lately I've been learning the computational side. Mechanistic models of chromatography, structure prediction, and the kind of target triage where several sorts of evidence have to be weighed against each other. I'm not a computational biologist and I don't claim to be one. I'm a bench scientist who wants to understand the models well enough to know when to trust them.",
+      "I finish my M.S. at Northeastern in December 2026, and I'm looking for roles in downstream and process development, analytical and assay development, or protein sciences."
     ]
   }
 }

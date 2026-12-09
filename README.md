@@ -1,6 +1,6 @@
 # bhuvaneshkarthiknilavalagan.github.io
 
-Personal portfolio site for Bhuvanesh Karthik Nilavalagan — bench scientist in protein
+Personal portfolio site for Bhuvanesh Karthik Nilavalagan bench scientist in protein
 purification and characterization, Boston, MA.
 
 Plain HTML, CSS and JavaScript. No framework, no bundler, no dependencies, no build
@@ -11,7 +11,7 @@ toolchain to install. The only "build" is one Python script in the standard libr
 ## How to change the text
 
 **All content lives in [`content/content.json`](content/content.json).** That file is the
-single source of truth — every heading, bullet, project card, skill tag and lesson on
+single source of truth every heading, bullet, project card, skill tag and lesson on
 the page comes from it. Do not edit `index.html` by hand; it is generated and your edits
 will be overwritten.
 
@@ -28,7 +28,7 @@ python3 scripts/build.py
 python3 -m http.server 8000 --directory docs
 ```
 
-Then open <http://localhost:8000>. (Serve `docs`, not the repo root — the root has no
+Then open <http://localhost:8000>. (Serve `docs`, not the repo root the root has no
 `index.html`.)
 
 4. Commit and push. GitHub Pages serves the new `index.html` within a minute or two.
@@ -48,7 +48,7 @@ content/content.json    ← edit this (the source of truth)
 scripts/build.py        generator (stdlib only, Python 3.8+)
 
 docs/                   what GitHub Pages serves
-  index.html            generated — do not edit by hand
+  index.html            generated do not edit by hand
   css/style.css         hand-written, edit freely
   js/main.js            theme toggle, purification stepper, chromatogram toy
   assets/resume.pdf     the downloadable resume
@@ -56,14 +56,33 @@ docs/                   what GitHub Pages serves
 ```
 
 Sources live at the repo root; everything published lives in `docs/`. GitHub Pages is
-set to **Deploy from a branch → `main` → `/docs`**, so only `docs/` is ever served —
+set to **Deploy from a branch → `main` → `/docs`**, so only `docs/` is ever served
 `content/` and `scripts/` stay private to the repo even though it is public.
+
+## House style
+
+Two rules the copy follows, worth keeping if you edit it:
+
+- **No em dashes.** Use a comma, a full stop, or brackets instead. There are none
+  anywhere in the repo and `grep -c "\u2014" content/content.json` should stay at 0.
+  En dashes are fine in date ranges (`Sep 2024 - Dec 2026`), which is normal typography.
+- **Plain sentences.** Short, specific, and willing to say what did not work. Avoid neat
+  aphorisms and "not X, but Y" constructions; they are the thing that makes writing read
+  as machine-made.
+
+## Design
+
+Coral line art on white and pale blue, with a dark footer, following a reference layout.
+All illustrations are hand-plotted SVG in `scripts/build.py` (`DRAWINGS` and `helix()`),
+stroked with `var(--coral)` so they follow the theme. There are no images and no icon
+font. If you add a drawing, give it a `<title>` that honestly describes it, because that
+title is its alt text.
 
 ## Things to know
 
 - **`docs/assets/resume.pdf`** is the downloadable resume. `scripts/build.py` checks for it at
   build time: if it is ever removed or renamed, the Resume buttons relabel themselves to
-  "Resume — email me for a copy" rather than serving a 404.
+  "Resume email me for a copy" rather than serving a 404.
 - **`[CONFIRM: ...]` markers.** There are none left, but the renderer still understands
   them: put `[CONFIRM: something]` anywhere in a string in `content.json` and it renders
   as visible highlighted text, so a half-known fact can never be mistaken for a finished
@@ -76,7 +95,7 @@ set to **Deploy from a branch → `main` → `/docs`**, so only `docs/` is ever 
   overrides that and remembers the choice in `localStorage`. All colours are CSS custom
   properties at the top of `docs/css/style.css`.
 - **No trackers, no analytics, no cookies, no external requests.** The page loads nothing
-  from a third party — no fonts, no CDN, no scripts. That is deliberate, and it is most of
+  from a third party no fonts, no CDN, no scripts. That is deliberate, and it is most of
   why it is fast.
 
 ## Adding a project

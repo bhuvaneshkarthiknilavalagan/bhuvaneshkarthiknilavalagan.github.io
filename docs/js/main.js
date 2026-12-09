@@ -1,5 +1,5 @@
 /* Portfolio behaviour: theme toggle, purification stepper, chromatogram toy.
-   Everything here is progressive enhancement — index.html is complete without it. */
+   Everything here is progressive enhancement. index.html is complete without it. */
 (function () {
   'use strict';
 
@@ -66,48 +66,30 @@
     });
   });
 
-  /* ------------------------------------------------------------ purification stepper */
+  /* ------------------------------------------------------------ purification walkthrough */
 
-  var figure = document.getElementById('purif-figure');
-  var dotsWrap = document.getElementById('purif-dots');
+  var figure = document.getElementById('flow-figure');
+  var stepWrap = document.getElementById('flow-steps');
 
-  if (figure && dotsWrap) {
+  if (figure && stepWrap) {
     var stages = figure.querySelectorAll('.stage-group');
-    var dots = dotsWrap.querySelectorAll('button');
-    var titleEl = document.getElementById('purif-title');
-    var textEl = document.getElementById('purif-text');
-    var playBtn = document.getElementById('purif-play');
-    var playLabel = document.getElementById('purif-play-label');
-
-    // Captions are read back out of the static fallback list, so content.json
-    // stays the only place the words live.
-    var steps = Array.prototype.map.call(
-      document.querySelectorAll('.purif-static li'),
-      function (li) {
-        var strong = li.querySelector('strong');
-        return {
-          title: strong ? strong.textContent.replace(/\.$/, '') : '',
-          text: li.textContent.replace(strong ? strong.textContent : '', '').trim()
-        };
-      }
-    );
-
+    var items = stepWrap.querySelectorAll('.num-item');
+    var playBtn = document.getElementById('flow-play');
+    var playLabel = document.getElementById('flow-play-label');
+    var statusEl = document.getElementById('flow-status');
     var current = 0;
     var timer = null;
 
-    function show(i, announce) {
-      current = (i + stages.length) % stages.length;
+    function show(i) {
+      current = (i + items.length) % items.length;
       Array.prototype.forEach.call(stages, function (g, n) {
         g.classList.toggle('is-active', n === current);
       });
-      Array.prototype.forEach.call(dots, function (b, n) {
-        b.setAttribute('aria-current', n === current ? 'true' : 'false');
+      Array.prototype.forEach.call(items, function (el, n) {
+        el.classList.toggle('is-active', n === current);
       });
-      if (steps[current]) {
-        titleEl.textContent = steps[current].title;
-        textEl.textContent = steps[current].text;
-      }
-      if (announce === false) return;
+      var h = items[current] && items[current].querySelector('h3');
+      if (statusEl && h) statusEl.textContent = 'Step ' + (current + 1) + ': ' + h.textContent;
     }
 
     function stop() {
@@ -120,16 +102,14 @@
 
     function start() {
       if (timer) return;
-      timer = setInterval(function () { show(current + 1); }, 3200);
+      timer = setInterval(function () { show(current + 1); }, 3000);
       playLabel.textContent = 'Pause';
       playBtn.setAttribute('aria-label', 'Pause the purification walkthrough');
     }
 
-    Array.prototype.forEach.call(dots, function (b) {
-      b.addEventListener('click', function () {
-        stop();
-        show(parseInt(b.dataset.step, 10));
-      });
+    // clicking a step card selects it
+    Array.prototype.forEach.call(items, function (el, n) {
+      el.addEventListener('click', function () { stop(); show(n); });
     });
 
     if (playBtn) {
@@ -137,7 +117,6 @@
       playBtn.addEventListener('click', function () { timer ? stop() : start(); });
     }
 
-    // Autoplay only when the section is on screen, and never under reduced motion.
     if (!reduced.matches && 'IntersectionObserver' in window) {
       var seen = false;
       var io = new IntersectionObserver(function (entries) {
@@ -145,7 +124,7 @@
           if (en.isIntersecting && !seen) { seen = true; start(); }
           else if (!en.isIntersecting) { stop(); }
         });
-      }, { threshold: 0.4 });
+      }, { threshold: 0.35 });
       io.observe(figure);
     }
 
@@ -157,7 +136,7 @@
      This mirrors toy_curves() / toy_path() in scripts/build.py exactly, so the
      server-rendered first frame and the live frame agree. */
 
-  var W = 560, H = 300, PAD_L = 44, PAD_R = 16, PAD_T = 16, PAD_B = 38;
+  var W = 580, H = 310, PAD_L = 46, PAD_R = 18, PAD_T = 18, PAD_B = 40;
   var PW = W - PAD_L - PAD_R, PH = H - PAD_T - PAD_B;
 
   var SPECIES = [
@@ -238,7 +217,7 @@
       var gap = c.agg.centre - c.mono.centre;
       rtMono.textContent = c.mono.centre.toFixed(2) + ' CV';
       rtAgg.textContent = c.agg.centre.toFixed(2) + ' CV';
-      rtGap.textContent = gap.toFixed(2) + ' CV' + (gap < 0.06 ? ' — barely resolved' : '');
+      rtGap.textContent = gap.toFixed(2) + ' CV' + (gap < 0.06 ? ' (barely resolved)' : '');
     }
 
     slopeIn.addEventListener('input', redraw);
