@@ -50,7 +50,7 @@ scripts/build.py        generator (stdlib only, Python 3.8+)
 docs/                   what GitHub Pages serves
   index.html            generated do not edit by hand
   css/style.css         hand-written, edit freely
-  js/main.js            theme toggle, purification stepper, chromatogram toy
+  js/main.js            theme toggle, chromatogram toy
   assets/resume.pdf     the downloadable resume
   .nojekyll             tells Pages to serve the files as-is
 ```

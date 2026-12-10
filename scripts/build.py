@@ -197,63 +197,6 @@ def wave(into_band: bool = False) -> str:
             '<path d="M0 44c180-38 340-38 520-6 180 32 340 40 520 12 160-25 290-33 400-22v36H0z"/></svg>')
 
 
-# ---------------------------------------------------------------- flow figure
-
-
-def flow_svg(steps) -> str:
-    n = len(steps)
-    w, h = 760, 190
-    pad = 44
-    gap = (w - 2 * pad) / (n - 1)
-    groups = []
-    for i, st in enumerate(steps):
-        cx = pad + gap * i
-        groups.append(
-            f'<g class="stage-group{" is-active" if i == 0 else ""}" data-stage="{i}" '
-            f'transform="translate({cx:.1f} 84)">{_stage_art(i)}'
-            f'<text class="stage-label" x="0" y="60" text-anchor="middle">{e(st["title"])}</text></g>'
-        )
-    return f"""<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="flow-title" preserveAspectRatio="xMidYMid meet">
-  <title id="flow-title">A six stage purification flow from left to right: harvest, clarify, capture, polish, formulate, characterize. The current stage is highlighted.</title>
-  <path class="pipe flowline" d="M {pad} 84 H {w - pad}"/>
-  {''.join(groups)}
-</svg>"""
-
-
-def _stage_art(i: int) -> str:
-    if i == 0:
-        return ('<rect class="vessel" x="-17" y="-28" width="34" height="48" rx="6"/>'
-                '<rect class="liquid" x="-13" y="-8" width="26" height="24" rx="4"/>'
-                '<circle class="good" cx="-5" cy="2" r="2.6"/><circle class="bad" cx="4" cy="9" r="2.6"/>'
-                '<circle class="bad" cx="2" cy="-2" r="2.2"/><path class="pipe" d="M-9 -28v-7M9 -28v-7"/>')
-    if i == 1:
-        return ('<path class="vessel" d="M-19 -26h38L7 2v18H-7V2z"/>'
-                '<path class="liquid" d="M-12 -18h24L4 0v13H-4V0z"/>'
-                '<line class="pipe" x1="-19" y1="-9" x2="19" y2="-9" stroke-dasharray="3 3"/>'
-                '<circle class="bad" cx="-8" cy="-16" r="2.6"/><circle class="bad" cx="8" cy="-14" r="2.2"/>'
-                '<circle class="good" cx="0" cy="9" r="2.6"/>')
-    if i == 2:
-        return ('<rect class="vessel" x="-13" y="-30" width="26" height="56" rx="5"/>'
-                '<rect class="liquid" x="-9" y="-26" width="18" height="48" rx="4"/>'
-                '<rect class="good" x="-9" y="-17" width="18" height="10" rx="3"/>'
-                '<circle class="bad" cx="-4" cy="11" r="2.4"/><circle class="bad" cx="5" cy="17" r="2.4"/>')
-    if i == 3:
-        return ('<rect class="vessel" x="-13" y="-30" width="26" height="56" rx="5"/>'
-                '<rect class="liquid" x="-9" y="-26" width="18" height="48" rx="4"/>'
-                '<rect class="bad" x="-9" y="-21" width="18" height="6" rx="3"/>'
-                '<rect class="good" x="-9" y="-6" width="18" height="9" rx="3"/>'
-                '<rect class="bad" x="-9" y="11" width="18" height="5" rx="2"/>')
-    if i == 4:
-        return ('<rect class="vessel" x="-22" y="-21" width="23" height="40" rx="4"/>'
-                '<path class="pipe" d="M-18 -12h15M-18 -1h15M-18 10h15"/>'
-                '<rect class="vessel" x="8" y="-7" width="17" height="26" rx="4"/>'
-                '<rect class="liquid" x="11" y="2" width="11" height="14" rx="3"/>')
-    return ('<rect class="vessel" x="-24" y="-24" width="48" height="43" rx="5"/>'
-            '<path d="M-18 11C-12 11 -10 -13 -6 -13 -2 -13 -1 11 3 11 6 11 7 -4 10 -4 13 -4 14 11 18 11" '
-            'fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-linecap="round"/>'
-            '<line class="axis" x1="-19" y1="13" x2="19" y2="13"/>')
-
-
 # ---------------------------------------------------------------- chromatogram toy
 
 TOY_W, TOY_H = 580, 310
@@ -407,18 +350,15 @@ def render_skills(groups, legend, learning) -> str:
 <div class="learning-now"><h3>Learning now</h3><ul class="chips">{chips}</ul></div>"""
 
 
-def render_flow(steps) -> str:
+def render_path(steps) -> str:
+    """The personal timeline. Reuses the numbered-card styling used elsewhere on the page."""
     cards = "".join(
-        f'<div class="num-item{" is-active" if i == 0 else ""}" data-step="{i}">'
-        f'<div class="num-badge">{i + 1}</div><h3>{e(s["title"])}</h3><p>{e(s["text"])}</p></div>'
-        for i, s in enumerate(steps)
+        f'<li class="num-item path-item">'
+        f'<div class="num-badge num-when">{e(st["when"])}</div>'
+        f'<h3>{e(st["title"])}</h3><p>{e(st["text"])}</p></li>'
+        for st in steps
     )
-    return f"""<figure class="flow-figure" id="flow-figure">{flow_svg(steps)}</figure>
-<div class="flow-controls js-only">
-  <button type="button" class="btn btn-primary" id="flow-play">{icon('play')}<span id="flow-play-label">Play</span></button>
-  <p class="visually-hidden" id="flow-status" role="status" aria-live="polite"></p>
-</div>
-<div class="numbered" id="flow-steps">{cards}</div>"""
+    return f'<ol class="numbered path-list">{cards}</ol>'
 
 
 def render_toy(toy) -> str:
@@ -512,7 +452,7 @@ def build() -> str:
         f'<a href="#{i}"{" class=\"nav-wide\"" if wide else ""}>{e(t)}</a>'
         for i, t, wide in [
             ("experience", "Experience", False), ("projects", "Projects", False),
-            ("skills", "Skills", False), ("purification", "Purification", True),
+            ("skills", "Skills", False), ("path", "Path", True),
             ("lessons", "Lessons", True), ("about", "About", True), ("contact", "Contact", False),
         ]
     )
@@ -587,19 +527,20 @@ def build() -> str:
 </section>
 {wave()}
 
-<section id="purification" aria-labelledby="purif-h">
+<section id="path" aria-labelledby="path-h">
   <div class="wrap">
     <div class="split" style="margin-bottom:3rem">
       <div class="split-art">{draw('tubes', 'draw')}</div>
       <div>
-        <p class="eyebrow">Illustrative</p>
-        <h2 id="purif-h">Protein purification in 60 seconds</h2>
-        <p>The shape of a downstream campaign, one sentence per step. This is generic, not any particular molecule or process.</p>
+        <p class="eyebrow">How I got here</p>
+        <h2 id="path-h">The path so far</h2>
+        <p>Chennai to Bengaluru to Boston, and from reading about downstream processing to running it.</p>
       </div>
     </div>
-    {render_flow(d['purificationSteps'])}
+    {render_path(d['path'])}
   </div>
 </section>
+{wave(into_band=True)}
 
 <section id="experience" class="band-alt" aria-labelledby="exp-h">
   <div class="wrap">

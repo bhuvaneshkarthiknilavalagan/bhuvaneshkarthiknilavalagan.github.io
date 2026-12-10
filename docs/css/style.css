@@ -263,25 +263,15 @@ section { padding-block: clamp(3rem, 2rem + 4vw, 5.5rem); position: relative; }
 .num-item.is-active .num-badge { transform: scale(1.14); }
 .num-item.is-active h3 { color: var(--coral-ink); }
 
-/* ---------- purification flow ---------- */
+/* ---------- path timeline ---------- */
 
-.flow-figure { margin: 0 0 2rem; }
-.flow-figure svg { width: 100%; height: auto; display: block; }
-.vessel { fill: var(--paper); stroke: var(--line-strong); stroke-width: 1.6; }
-.liquid { fill: var(--coral-soft); }
-.pipe { stroke: var(--line-strong); stroke-width: 2; fill: none; }
-.stage-label { fill: var(--faint); font-size: 11px; font-family: inherit; font-weight: 600; }
-.stage-group { opacity: .32; transition: opacity .35s ease; }
-.stage-group.is-active { opacity: 1; }
-.stage-group.is-active .stage-label { fill: var(--coral-ink); }
-.good { fill: var(--coral); }
-.bad { fill: var(--line-strong); }
-@media (prefers-reduced-motion: no-preference) {
-  .flowline { stroke-dasharray: 5 8; animation: march 1.6s linear infinite; }
-  @keyframes march { to { stroke-dashoffset: -26; } }
+.path-list { list-style: none; padding: 0; margin: 0; }
+.path-item { position: relative; }
+.num-when {
+  width: auto; height: auto; border-radius: 999px;
+  padding: .3rem .85rem; font-size: .82rem; letter-spacing: .04em;
+  text-transform: uppercase; justify-self: start; display: inline-grid;
 }
-.flow-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-bottom: 2.5rem; }
-@media (max-width: 620px) { .stage-label { display: none; } }
 
 /* ---------- split section ---------- */
 

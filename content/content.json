@@ -286,13 +286,37 @@
     }
   ],
   "learningNow": ["Mechanistic modeling", "Design of experiments", "Process development"],
-  "purificationSteps": [
-    { "title": "Harvest", "text": "The cells have made the protein. What you have is a vessel full of cells, media and everything else they produced." },
-    { "title": "Clarify", "text": "Spin and filter the solids away, so the column sees liquid instead of debris." },
-    { "title": "Capture", "text": "Protein A, or IMAC for a tagged protein, grabs your product and lets most of the rest flow past." },
-    { "title": "Polish", "text": "Ion exchange, HIC or SEC separate out what is left: aggregates, fragments, host cell protein." },
-    { "title": "Formulate", "text": "Buffer exchange by TFF into the final formulation, then concentrate to target." },
-    { "title": "Characterize", "text": "SEC-HPLC, CE-SDS, A280, DSF, DLS. Purity, identity, concentration and stability, before anyone uses it." }
+  "path": [
+    {
+      "when": "2020",
+      "title": "Chennai",
+      "text": "Started a B.Tech in Industrial Biotechnology at Anna University. Downstream processing and bioprocess engineering were the courses that stuck."
+    },
+    {
+      "when": "2022",
+      "title": "First real bench",
+      "text": "A research traineeship at Sri Ramachandra, running diagnostic HPLC and ELISA. The assays belonged to someone's result, not a grade, and that changed how carefully I worked."
+    },
+    {
+      "when": "2023",
+      "title": "Seeing it at scale",
+      "text": "A rotation through DS, DP and QC at Stelis Biopharma, a biologics CDMO. The same chromatography and TFF I had learned on paper, running under cGMP at manufacturing scale."
+    },
+    {
+      "when": "2024",
+      "title": "Boston",
+      "text": "Moved for an M.S. in Biotechnology at Northeastern, and picked the coursework that pushed me toward experimental design and computational work."
+    },
+    {
+      "when": "2026",
+      "title": "Protein sciences co-op",
+      "text": "Six months at Seismic Therapeutic purifying mAbs, bispecifics, VHHs and Fc-fusions on multi-step \u00c4KTA workflows, then characterizing what came off. Most of what I learned came from the runs that did not work the first time."
+    },
+    {
+      "when": "Now",
+      "title": "Both halves",
+      "text": "Finishing the M.S. in December 2026 and adding the computational side: mechanistic modeling, structure prediction, design of experiments. Still a bench scientist, just one who wants to know what the model is doing."
+    }
   ],
   "chromatogramToy": {
     "title": "Chromatogram toy",
