@@ -14,12 +14,13 @@
       "resume": "assets/resume.pdf"
     },
     "availability": "Open to new roles",
-    "tagline": "Bench scientist in protein production and purification. Protein enthusiast.",
-    "positioning": "I work at the bench on protein expression, purification and characterization, plus a fair amount of troubleshooting when something stops behaving.",
+    "tagline": "Bench scientist in protein production and purification. Learning my way into the computational side.",
+    "positioning": "I work at the bench on protein expression, purification and characterization, across whatever the molecule happens to be, plus a fair amount of troubleshooting when something stops behaving. Alongside that I'm building the computational side of protein science through coursework and hands-on projects.",
     "heroPoints": [
       "Downstream purification and the analytics that tell you whether a step worked",
-      "Learning mechanistic modeling, structure prediction and design of experiments",
-      "Looking for roles in downstream and process development, analytical and assay development, or protein sciences"
+      "Expression, characterization and the troubleshooting that sits between them",
+      "Working my way into structure prediction, mechanistic modeling and design of experiments, and getting there",
+      "Open to downstream and process development, analytical and assay development, or protein sciences"
     ],
     "heroNote": "Decorative line drawing, not a rendering of experimental coordinates."
   },
